@@ -30,11 +30,25 @@ button:focus-visible, input:focus-visible, .dropzone:focus-visible, a:focus-visi
 
 .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 .topbar { height: 75px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgb(255 255 255 / 7%); }
+.topbar-actions { display: flex; align-items: center; gap: 18px; }
 .wordmark { display: flex; gap: 9px; align-items: center; color: var(--text); text-decoration: none; font: 600 16px var(--display); letter-spacing: -.5px; }
 .wordmark-icon { display: grid; width: 27px; height: 27px; place-content: center; border: 1px solid #495044; border-radius: 8px; color: var(--lime); font: 600 17px var(--display); }
 .wordmark-icon span { color: #eef4e9; }
 .version, .eyebrow, .select-label, .select-note, .panel-meta, .step-number, .setting-hint, .preview-footer, .copy-button, .download-button, .page-footer { font-family: var(--mono); letter-spacing: .07em; }
 .version { color: #858e86; font-size: 10px; }
+.help-button, .help-close-button { border: 1px solid #424a42; border-radius: 5px; background: #202521; color: #c4cec2; cursor: pointer; }
+.help-button { padding: 8px 11px; font: 9px var(--mono); letter-spacing: .08em; }
+.help-button:hover, .help-close-button:hover { border-color: var(--lime); color: var(--lime); }
+.help-dialog { width: min(520px, calc(100% - 32px)); max-height: min(80vh, 640px); padding: 24px; border: 1px solid #3a443b; border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 24px 80px rgb(0 0 0 / 45%); }
+.help-dialog::backdrop { background: rgb(5 8 6 / 72%); backdrop-filter: blur(3px); }
+.help-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.help-dialog-header h2 { margin-top: 8px; font-size: 20px; }
+.help-close-button { width: 30px; height: 30px; font-size: 20px; line-height: 1; }
+.help-dialog p, .help-dialog li { color: #a7b0a7; font-size: 13px; line-height: 1.65; }
+.help-dialog ul { display: grid; gap: 8px; padding-left: 20px; }
+.help-dialog li::marker { color: var(--lime); }
+.help-dialog code { padding: 2px 5px; border: 1px solid #343d35; border-radius: 4px; background: #141715; color: var(--lime); font: 12px var(--mono); }
+.help-code { overflow-x: auto; margin: 10px 0; padding: 12px; border: 1px solid #343d35; border-radius: 6px; background: #141715; color: #c2d5a5; font: 11px/1.7 var(--mono); }
 .status-dot, .legend-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--lime); vertical-align: 1px; box-shadow: 0 0 10px rgb(194 242 118 / 45%); }
 .version-divider { padding: 0 8px; color: #424943; }
 
@@ -148,6 +162,7 @@ input:disabled { opacity: .48; }
   .shell { width: min(100% - 28px, 1120px); }
   .topbar { height: 62px; }
   .version { font-size: 8px; }
+  .topbar-actions { gap: 10px; }
   .intro { padding: 39px 0 28px; }
   h1 { font-size: 46px; }
   .intro-copy { font-size: 13px; }
@@ -159,6 +174,11 @@ input:disabled { opacity: .48; }
   .download-row { align-items: flex-start; flex-direction: column; gap: 8px; }
   .preview-actions { flex-wrap: wrap; }
   .page-footer { gap: 10px; font-size: 7px; }
+}
+
+@media (max-width: 360px) {
+  .version { display: none; }
+  .help-dialog { padding: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

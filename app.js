@@ -21,6 +21,9 @@
   const downloadButton = document.querySelector("#download-button");
   const downloadHint = document.querySelector("#download-hint");
   const announcer = document.querySelector("#announcer");
+  const helpButton = document.querySelector("#help-button");
+  const helpDialog = document.querySelector("#help-dialog");
+  const helpCloseButton = document.querySelector("#help-close-button");
 
   let sourceImage = null;
   let sourceUrl = null;
@@ -142,40 +145,64 @@
 
   function buildProgram(pixels) {
     const commands = [
-      ":ClrDraw",
+      ":ClDrw",
       ":0→Xmin",
       `:${WIDTH - 1}→Xmax`,
+      ":1→Xscl",
       ":0→Ymin",
       `:${HEIGHT - 1}→Ymax`,
+      ":1→Yscl",
     ];
     let inkPixels = 0;
     let drawCommands = 0;
 
-    for (let row = 0; row < HEIGHT; row++) {
-      let column = 0;
-      while (column < WIDTH) {
-        if (!pixels[row * WIDTH + column]) {
-          column++;
-          continue;
-        }
+    function forEachRun(vertical, callback) {
+      const lineCount = vertical ? WIDTH : HEIGHT;
+      const lineLength = vertical ? HEIGHT : WIDTH;
+      for (let line = 0; line < lineCount; line++) {
+        let position = 0;
+        while (position < lineLength) {
+          const index = vertical ? position * WIDTH + line : line * WIDTH + position;
+          if (!pixels[index]) {
+            position++;
+            continue;
+          }
 
-        const start = column;
-        while (column + 1 < WIDTH && pixels[row * WIDTH + column + 1]) {
-          column++;
+          const start = position;
+          while (position + 1 < lineLength) {
+            const nextIndex = vertical
+              ? (position + 1) * WIDTH + line
+              : line * WIDTH + position + 1;
+            if (!pixels[nextIndex]) break;
+            position++;
+          }
+          callback(line, start, position);
+          position++;
         }
-        const end = column;
-        inkPixels += end - start + 1;
-        drawCommands++;
-
-        if (start === end) {
-          commands.push(`:Pxl-On(${row},${start})`);
-        } else {
-          const graphY = HEIGHT - row - 1;
-          commands.push(`:Line(${start},${graphY},${end},${graphY})`);
-        }
-        column++;
       }
     }
+
+    let horizontalRunCount = 0;
+    let verticalRunCount = 0;
+    forEachRun(false, () => horizontalRunCount++);
+    forEachRun(true, () => verticalRunCount++);
+    const vertical = verticalRunCount < horizontalRunCount;
+
+    forEachRun(vertical, (line, start, end) => {
+      inkPixels += end - start + 1;
+      drawCommands++;
+
+      if (start === end) {
+        const row = vertical ? start : line;
+        const column = vertical ? line : start;
+        commands.push(`:Pxl-On(${row},${column})`);
+      } else if (vertical) {
+        commands.push(`:Line(${line},${HEIGHT - start - 1},${line},${HEIGHT - end - 1})`);
+      } else {
+        const graphY = HEIGHT - line - 1;
+        commands.push(`:Line(${start},${graphY},${end},${graphY})`);
+      }
+    });
 
     return { text: commands.join("\n"), inkPixels, drawCommands };
   }
@@ -294,6 +321,11 @@
   threshold.addEventListener("input", () => {
     thresholdValue.value = threshold.value;
     scheduleDraw();
+  });
+  helpButton.addEventListener("click", () => helpDialog.showModal());
+  helpCloseButton.addEventListener("click", () => helpDialog.close());
+  helpDialog.addEventListener("click", (event) => {
+    if (event.target === helpDialog) helpDialog.close();
   });
   dither.addEventListener("change", scheduleDraw);
   invert.addEventListener("change", scheduleDraw);
