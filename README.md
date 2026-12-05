@@ -2,7 +2,8 @@
 
 A small, dependency-free browser app that converts an image into a monochrome
 preview sized to the TI-86 graph screen (128 × 64 pixels) and generates TI-86
-BASIC source using the calculator's `ClrDraw` and `Pxl-On(` commands.
+BASIC source using horizontal `Line(` commands for adjacent dark pixels and
+`Pxl-On(` for isolated pixels.
 
 ## Run it
 
@@ -19,6 +20,8 @@ Images are processed locally in the browser; they are not uploaded.
 
 The generated listing is TI-86 BASIC source, not a calculator transfer file.
 Create a program named `IMG` on a TI-86, enter the listing, and run it from the
-home screen. The program clears the graph screen and plots each dark pixel with
-`Pxl-On(row,column)`. It uses the TI-86's native pixel plotting commands rather
-than approximating the image with function equations.
+home screen. The program clears the graph screen, sets the graph window to
+0–127 horizontally and 0–63 vertically, then draws each horizontal run of dark
+pixels with `Line(x1,y,x2,y)`. Single pixels use `Pxl-On(row,column)`. The
+graph window is changed by the program to make line coordinates match the
+128 × 64 screen.

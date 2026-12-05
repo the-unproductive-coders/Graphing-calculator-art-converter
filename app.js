@@ -141,18 +141,43 @@
   }
 
   function buildProgram(pixels) {
-    const commands = [":ClrDraw"];
+    const commands = [
+      ":ClrDraw",
+      ":0→Xmin",
+      `:${WIDTH - 1}→Xmax`,
+      ":0→Ymin",
+      `:${HEIGHT - 1}→Ymax`,
+    ];
     let inkPixels = 0;
+    let drawCommands = 0;
+
     for (let row = 0; row < HEIGHT; row++) {
-      for (let column = 0; column < WIDTH; column++) {
-        if (pixels[row * WIDTH + column]) {
-          commands.push(`:Pxl-On(${row},${column})`);
-          inkPixels++;
+      let column = 0;
+      while (column < WIDTH) {
+        if (!pixels[row * WIDTH + column]) {
+          column++;
+          continue;
         }
+
+        const start = column;
+        while (column + 1 < WIDTH && pixels[row * WIDTH + column + 1]) {
+          column++;
+        }
+        const end = column;
+        inkPixels += end - start + 1;
+        drawCommands++;
+
+        if (start === end) {
+          commands.push(`:Pxl-On(${row},${start})`);
+        } else {
+          const graphY = HEIGHT - row - 1;
+          commands.push(`:Line(${start},${graphY},${end},${graphY})`);
+        }
+        column++;
       }
     }
 
-    return { text: commands.join("\n"), inkPixels };
+    return { text: commands.join("\n"), inkPixels, drawCommands };
   }
 
   function drawPreview({ animate = false } = {}) {
@@ -186,7 +211,7 @@
     output.textContent = program.text;
     copyButton.disabled = false;
     downloadButton.disabled = false;
-    downloadHint.textContent = `${program.inkPixels.toLocaleString()} pixels · ${program.text.length.toLocaleString()} characters`;
+    downloadHint.textContent = `${program.inkPixels.toLocaleString()} pixels · ${program.drawCommands.toLocaleString()} draw commands · ${program.text.length.toLocaleString()} characters`;
   }
 
   function animatePixels(pixels, frame) {
