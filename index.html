@@ -3,49 +3,55 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111312">
-    <title>Graphpaper — Image to TI-86</title>
+    <meta name="theme-color" content="#0c1018">
+    <meta name="description" content="Turn images into compact TI-86 BASIC drawings with PLOT/86, a local-first pixel art studio.">
+    <title>PLOT/86 — TI-86 Pixel Art Studio</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
-        <a class="wordmark" href="#" aria-label="Graphpaper home">
-          <span class="wordmark-icon" aria-hidden="true">g<span>.</span></span>
-          <span>graphpaper</span>
+        <a class="wordmark" href="#" aria-label="PLOT/86 home">
+          <span class="wordmark-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M5 5h7v7H5zM16 5h7v7h-7zM5 16h7v7H5z" fill="currentColor"/><path d="M16 16h7v7h-7z" fill="currentColor" opacity=".42"/></svg>
+          </span>
+          <span class="brand-name">PLOT<span>/86</span><small>MONOCHROME ART STUDIO</small></span>
         </a>
         <div class="topbar-actions">
-          <span class="version"><span class="status-dot"></span> BROWSER TOOL <span class="version-divider">/</span> V 1.0</span>
-          <button class="help-button" id="help-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog">HELP</button>
+          <span class="device-pill"><span class="device-pill-led"></span> TI-86 <span class="device-pill-divider"></span> 128 × 64</span>
+          <button class="help-button" id="help-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span> GUIDE</button>
         </div>
       </header>
 
       <section class="intro">
-        <div class="eyebrow"><span class="eyebrow-line"></span> IMAGE-TO-CALCULATOR STUDIO</div>
-        <h1>Make a picture.<br><span>Make it graph.</span></h1>
-        <p class="intro-copy">Turn any image into a monochrome pixel drawing for your TI-86. Drop it in, tune the contrast, then take the program to your calculator.</p>
-        <div class="calculator-select">
-          <span class="select-label">YOUR CALCULATOR</span>
-          <span class="select-value"><span class="calc-icon" aria-hidden="true">TI</span> TI-86 <span class="select-caret" aria-hidden="true">▾</span></span>
-          <span class="select-note">MORE CALCULATORS SOON</span>
+        <div class="intro-copy-block">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A PIXEL ART TOOL FOR THE GRAPH SCREEN</div>
+          <h1>Make pixels.<br><span>Make a plot.</span></h1>
+          <p class="intro-copy">A little image studio for your TI-86. Shape the tones, preview every pixel, then take home a native BASIC drawing program.</p>
+        </div>
+        <div class="hero-spec" role="group" aria-label="TI-86 target display: 128 by 64 pixels, 8192 total pixels">
+          <div class="hero-spec-top"><span class="hero-spec-mark" aria-hidden="true">P</span><span>OUTPUT PROFILE</span><span class="hero-spec-status">READY</span></div>
+          <div class="hero-spec-device">TI<span>/</span>86</div>
+          <div class="hero-spec-rule"></div>
+          <div class="hero-spec-stats"><span><strong>128 × 64</strong><small>DISPLAY PIXELS</small></span><span><strong>1-bit</strong><small>MONOCHROME</small></span></div>
         </div>
       </section>
 
       <section class="workspace" aria-label="Image converter">
         <div class="panel source-panel">
           <div class="panel-heading">
-            <div><span class="step-number">01</span><h2>Drop your image</h2></div>
-            <span class="panel-meta">JPG · PNG · WEBP · GIF</span>
+            <div><span class="step-number">01</span><h2>Choose your source</h2></div>
+            <span class="panel-meta">IMAGE INPUT</span>
           </div>
           <label class="dropzone" id="dropzone" for="image-input" tabindex="0">
             <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
             <span class="upload-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none"><path d="M16 21V7m0 0-5.5 5.5M16 7l5.5 5.5M7 20v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <span class="drop-title">Drop an image here</span>
-            <span class="drop-subtitle">or <span>browse files</span> on your device</span>
-            <span class="file-note">Your image stays right here in your browser.</span>
+            <span class="drop-title">Bring in an image</span>
+            <span class="drop-subtitle">Drop it here or <span>browse files</span></span>
+            <span class="file-note">PNG · JPG · WEBP · GIF &nbsp; / &nbsp; Your image stays on this device.</span>
           </label>
           <p class="image-name" id="image-name" aria-live="polite">No image selected</p>
           <div class="settings">
@@ -71,53 +77,65 @@
 
         <div class="panel preview-panel">
           <div class="panel-heading">
-            <div><span class="step-number">02</span><h2>See the plot</h2></div>
+            <div><span class="step-number">02</span><h2>Shape the image</h2></div>
             <div class="preview-heading-actions">
-              <span class="panel-meta" id="preview-size">TI-86 SCREEN</span>
-              <button class="preview-toggle-button" id="preview-toggle-button" type="button" aria-controls="preview-stage" aria-expanded="true">HIDE PREVIEW</button>
+              <span class="panel-meta" id="preview-size">LIVE CANVAS</span>
+              <button class="preview-toggle-button" id="preview-toggle-button" type="button" aria-controls="preview-stage" aria-expanded="true">HIDE CANVAS</button>
             </div>
           </div>
           <div class="preview-stage" id="preview-stage">
             <div class="preview-empty" id="preview-empty">
               <span class="empty-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-              <p>Your preview will show up here</p>
-              <span>128 × 64 calculator pixels</span>
+              <p>Your canvas starts here</p>
+              <span>128 × 64 px · TI-86 display</span>
             </div>
             <canvas id="preview" width="128" height="64" aria-label="Monochrome TI-86 image preview"></canvas>
             <div class="scanline" aria-hidden="true"></div>
           </div>
           <div class="preview-footer">
-            <span><span class="legend-dot"></span> INK <strong id="pixel-count">—</strong></span>
+            <span><span class="legend-dot"></span> PLOT PIXELS <strong id="pixel-count">—</strong></span>
             <span class="footer-divider"></span>
-            <span>OUTPUT <strong>MONOCHROME</strong></span>
+            <span>MODE <strong>1-BIT MONO</strong></span>
           </div>
-
-          <div class="code-heading">
-            <div><span class="step-number">03</span><h2>Take it to your TI-86</h2></div>
-            <span class="panel-meta">TI-86 BASIC</span>
-          </div>
-          <div class="code-description">A calculator-native program that chooses compact horizontal or vertical lines, with individual pixels where needed.</div>
-          <div class="code-box">
-            <pre id="program-output" aria-label="Generated TI-86 BASIC program"><span class="code-placeholder">Your TI-86 program will appear here.</span></pre>
-            <button class="copy-button" id="copy-button" type="button" disabled><span aria-hidden="true">⧉</span> COPY</button>
-          </div>
-          <div class="download-row">
-            <div class="preview-actions">
-              <button class="live-preview-button" id="live-preview-button" type="button" disabled aria-label="Draw the preview from left to right, row by row"><span aria-hidden="true">▶</span> DRAW LEFT TO RIGHT</button>
-              <button class="download-button" id="download-button" type="button" disabled><span aria-hidden="true">↓</span> DOWNLOAD .TXT</button>
-            </div>
-            <span class="download-hint" id="download-hint">Select an image to generate your program</span>
-          </div>
-          <p class="transfer-note"><span aria-hidden="true">↗</span> This is TI-86 BASIC source, not a ready-to-transfer calculator file. It sets the graph window to match the screen. Enter the program on your TI-86, then run it from the home screen.</p>
         </div>
       </section>
-      <footer class="page-footer"><span>MADE FOR THE LOVE OF LINES.</span><span>NO UPLOADS. NO TRACKING. JUST PIXELS.</span></footer>
+      <section class="panel program-panel" aria-label="TI-86 program export">
+        <div class="program-panel-heading">
+          <div class="program-title">
+            <span class="step-number">03</span>
+            <div><span class="program-kicker">THE FINISHING TOUCH</span><h2>Build your TI-86 program</h2></div>
+          </div>
+          <span class="program-format"><span class="program-format-led"></span> TI-86 BASIC <span>/</span> SOURCE</span>
+        </div>
+        <div class="program-workspace">
+          <div class="program-details">
+            <p class="code-description">PLOT/86 turns your image into efficient drawing commands, combining line runs with individual pixels where they fit.</p>
+            <div class="program-facts"><span><strong>01</strong> Calculator-native commands</span><span><strong>02</strong> Graph window set for you</span><span><strong>03</strong> Ready to enter and run</span></div>
+            <div class="download-row">
+              <div class="preview-actions">
+                <button class="live-preview-button" id="live-preview-button" type="button" disabled aria-label="Draw the preview from left to right, row by row"><span aria-hidden="true">▶</span> PLAY PLOT</button>
+                <button class="download-button" id="download-button" type="button" disabled><span aria-hidden="true">↓</span> EXPORT .TXT</button>
+              </div>
+              <span class="download-hint" id="download-hint">Choose an image to build your program</span>
+            </div>
+            <p class="transfer-note"><span aria-hidden="true">↗</span> BASIC source, not a transfer file. Enter the listing in a TI-86 program, then run it from the home screen.</p>
+          </div>
+          <div class="program-code">
+            <div class="code-heading"><span>PROGRAM LISTING</span><span>LOCAL OUTPUT</span></div>
+            <div class="code-box">
+              <pre id="program-output" aria-label="Generated TI-86 BASIC program"><span class="code-placeholder">Your program listing will appear here.</span></pre>
+              <button class="copy-button" id="copy-button" type="button" disabled><span aria-hidden="true">⧉</span> COPY</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer"><span><strong>PLOT/86</strong> &nbsp; MADE FOR THE GRAPH SCREEN.</span><span>LOCAL BY DEFAULT <i></i> BUILT FOR TI-86</span></footer>
       <div class="sr-only" id="announcer" aria-live="polite"></div>
     </main>
     <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
       <div class="help-dialog-header">
         <div>
-          <span class="step-number">TI-86 QUICK GUIDE</span>
+          <span class="step-number">PLOT/86 FIELD GUIDE</span>
           <h2 id="help-title">Find drawing commands</h2>
         </div>
         <button class="help-close-button" id="help-close-button" type="button" aria-label="Close help">×</button>

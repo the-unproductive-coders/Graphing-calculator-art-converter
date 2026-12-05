@@ -42,7 +42,7 @@
       livePreviewFrame = null;
     }
     livePreviewButton.disabled = !sourceImage || !previewVisible;
-    livePreviewButton.innerHTML = '<span aria-hidden="true">▶</span> DRAW LEFT TO RIGHT';
+    livePreviewButton.innerHTML = '<span aria-hidden="true">▶</span> PLAY PLOT';
   }
 
   function loadFile(file) {
@@ -75,14 +75,14 @@
       context.clearRect(0, 0, WIDTH, HEIGHT);
       pixelCount.textContent = "—";
       programText = "";
-      output.innerHTML = '<span class="code-placeholder">Your TI-86 program will appear here.</span>';
+      output.innerHTML = '<span class="code-placeholder">Your program listing will appear here.</span>';
       copyButton.disabled = true;
       livePreviewButton.disabled = true;
       downloadButton.disabled = true;
       threshold.disabled = true;
       dither.disabled = true;
       invert.disabled = true;
-      downloadHint.textContent = "Select an image to generate your program";
+      downloadHint.textContent = "Choose an image to build your program";
       imageName.textContent = "This image could not be opened.";
       announce("This image could not be opened. Try another image file.");
     };
@@ -261,7 +261,7 @@
     }
 
     livePreviewButton.disabled = true;
-    livePreviewButton.innerHTML = '<span aria-hidden="true">…</span> DRAWING LEFT TO RIGHT';
+    livePreviewButton.innerHTML = '<span aria-hidden="true">…</span> PLOTTING';
     const pixelsPerFrame = Math.max(1, Math.ceil(inkPositions.length / 150));
     let position = 0;
 
@@ -278,7 +278,7 @@
       } else {
         livePreviewFrame = null;
         livePreviewButton.disabled = false;
-        livePreviewButton.innerHTML = '<span aria-hidden="true">▶</span> DRAW LEFT TO RIGHT';
+        livePreviewButton.innerHTML = '<span aria-hidden="true">▶</span> PLAY PLOT';
         announce(`Left-to-right preview complete. Drew ${inkPositions.length.toLocaleString()} pixels row by row.`);
       }
     }
@@ -333,7 +333,7 @@
   previewToggleButton.addEventListener("click", () => {
     previewVisible = !previewVisible;
     stage.hidden = !previewVisible;
-    previewToggleButton.textContent = previewVisible ? "HIDE PREVIEW" : "SHOW PREVIEW";
+    previewToggleButton.textContent = previewVisible ? "HIDE CANVAS" : "SHOW CANVAS";
     previewToggleButton.setAttribute("aria-expanded", String(previewVisible));
     cancelLivePreview();
     if (sourceImage) drawPreview();

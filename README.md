@@ -1,4 +1,4 @@
-# Graphpaper — Image to TI-86
+# PLOT/86 — TI-86 Pixel Art Studio
 
 A small, dependency-free browser app that converts an image into a monochrome
 preview sized to the TI-86 graph screen (128 × 64 pixels) and generates TI-86
@@ -9,9 +9,9 @@ dark pixels and `Pxl-On(` for isolated pixels.
 
 Open `index.html` in a modern browser. Add an image by dropping it into the
 upload area or choosing a file. Adjust the threshold, dithering, and inversion
-controls, then copy or download the generated `.txt` program listing. Choose
-**Draw Left to Right** to watch pixels draw across each row on the preview
-screen. Use **Hide Preview** or **Show Preview** to collapse or restore the
+controls, then copy or export the generated `.txt` program listing. Choose
+**Play Plot** to watch pixels draw across the preview screen. Use **Hide Canvas**
+or **Show Canvas** to collapse or restore the
 preview area without affecting the generated program.
 
 Images are processed locally in the browser; they are not uploaded.
