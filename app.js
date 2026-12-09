@@ -41,8 +41,10 @@
       cancelAnimationFrame(livePreviewFrame);
       livePreviewFrame = null;
     }
+
     livePreviewButton.disabled = !sourceImage || !previewVisible;
-    livePreviewButton.innerHTML = '<span aria-hidden="true">▶</span> PLAY PLOT';
+    livePreviewButton.innerHTML =
+      '<span aria-hidden="true">▶</span> PLAY PLOT';
   }
 
   function loadFile(file) {
@@ -104,8 +106,15 @@
       WIDTH / sourceImage.naturalWidth,
       HEIGHT / sourceImage.naturalHeight
     );
-    const drawWidth = Math.max(1, Math.round(sourceImage.naturalWidth * scale));
-    const drawHeight = Math.max(1, Math.round(sourceImage.naturalHeight * scale));
+
+    const drawWidth = Math.max(
+      1,
+      Math.round(sourceImage.naturalWidth * scale)
+    );
+    const drawHeight = Math.max(
+      1,
+      Math.round(sourceImage.naturalHeight * scale)
+    );
     const left = Math.floor((WIDTH - drawWidth) / 2);
     const top = Math.floor((HEIGHT - drawHeight) / 2);
 
@@ -173,7 +182,7 @@
   }
 
   function buildProgram(pixels) {
-    const commands = [];
+    const commands = [":ClDrw"];
     let inkPixels = 0;
 
     for (let row = 0; row < HEIGHT; row++) {
@@ -228,6 +237,7 @@
     pixelCount.textContent = inkPixels.toLocaleString();
 
     const program = buildProgram(pixels);
+
     programText = program.text;
     output.textContent = program.text;
     copyButton.disabled = false;
@@ -287,13 +297,13 @@
         livePreviewButton.innerHTML =
           '<span aria-hidden="true">▶</span> PLAY PLOT';
         announce(
-          `Left-to-right preview complete. Drew ${inkPositions.length.toLocaleString()} pixels row by row.`
+          `Live preview complete. Drew ${inkPositions.length.toLocaleString()} pixels.`
         );
       }
     }
 
     announce(
-      `Left-to-right preview started. Drawing ${inkPositions.length.toLocaleString()} pixels row by row.`
+      `Live preview started. Drawing ${inkPositions.length.toLocaleString()} pixels.`
     );
     livePreviewFrame = requestAnimationFrame(drawBatch);
   }
@@ -306,13 +316,16 @@
     if (redrawPending) return;
 
     redrawPending = true;
+
     requestAnimationFrame(() => {
       redrawPending = false;
       drawPreview();
     });
   }
 
-  input.addEventListener("change", () => loadFile(input.files[0]));
+  input.addEventListener("change", () => {
+    loadFile(input.files[0]);
+  });
 
   for (const eventName of ["dragenter", "dragover"]) {
     dropzone.addEventListener(eventName, (event) => {
@@ -323,7 +336,7 @@
 
   for (const eventName of ["dragleave", "drop"]) {
     dropzone.addEventListener(eventName, (event) => {
-      event.preventDefault();
+      event.prevent;
       dropzone.classList.remove("is-dragging");
     });
   }
@@ -344,15 +357,23 @@
     scheduleDraw();
   });
 
-  helpButton.addEventListener("click", () => helpDialog.showModal());
-  helpCloseButton.addEventListener("click", () => helpDialog.close());
+  helpButton.addEventListener("click", () => {
+    helpDialog.showModal();
+  });
+
+  helpCloseButton.addEventListener("click", () => {
+    helpDialog.close();
+  });
 
   helpDialog.addEventListener("click", (event) => {
-    if (event.target === helpDialog) helpDialog.close();
+    if (event.target === helpDialog) {
+      helpDialog.close();
+    }
   });
 
   dither.addEventListener("change", scheduleDraw);
   invert.addEventListener("change", scheduleDraw);
+
   livePreviewButton.addEventListener("click", () => {
     drawPreview({ animate: true });
   });
@@ -376,7 +397,9 @@
   copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(programText);
-      copyButton.innerHTML = '<span aria-hidden="true">✓</span> COPIED';
+
+      copyButton.innerHTML =
+        '<span aria-hidden="true">✓</span> COPIED';
       announce("TI-86 program copied to clipboard.");
 
       window.setTimeout(() => {
@@ -397,6 +420,7 @@
       type: "text/plain;charset=utf-8",
     });
     const url = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
     const baseName =
       imageName.textContent
@@ -410,6 +434,7 @@
     link.remove();
 
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
     announce("TI-86 BASIC source downloaded.");
   });
 })();
